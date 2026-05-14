@@ -1,0 +1,189 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/FadeIn.astro";
+import { site } from "../data/site";
+import { videos } from "../data/videos";
+
+const featured = videos.find((v) => v.featured)!;
+const others = videos.filter((v) => !v.featured);
+
+const footerLinks = [
+  { label: "Linktree", href: site.linktree, external: true },
+  { label: "Emergent", href: site.emergent, external: true },
+];
+---
+
+<BaseLayout
+  title="Video"
+  artistName={site.artistName}
+  description="Single-channel video works by Adam Leech — exhibited at Moderna Museet, IFFR, KunstFilmBiennale, and elsewhere."
+  navLinks={site.navLinks}
+  email={site.email}
+  phone={site.phone}
+  instagram={site.instagram}
+  footerLinks={footerLinks}
+>
+  <header class="page-header section-y-sm">
+    <div class="container-wide page-header-grid">
+      <FadeIn class="ph-eyebrow"><span class="eyebrow">Index of video works</span></FadeIn>
+      <FadeIn delay={120} class="ph-title-wrap"><h1 class="ph-title">Video</h1></FadeIn>
+      <FadeIn delay={220} class="ph-lede">
+        <p class="lede">
+          Single-channel video, silent or with sound. Selected works from 2008 onward — exhibited at Moderna Museet, the Swiss Institute, IFFR, and the KunstFilmBiennale.
+        </p>
+      </FadeIn>
+    </div>
+  </header>
+
+  <section class="container-wide featured-video section-y-sm">
+    <FadeIn class="fv-frame">
+      <video
+        class="featured-video-el reduce-hidden"
+        autoplay muted loop playsinline
+        preload="metadata"
+        poster="/videos/dylm-poster.webp"
+        aria-label={`Excerpt from ${featured.title}, silent`}
+      >
+        <source src="/videos/dylm-540.webm" type="video/webm" />
+        <source src="/videos/dylm-540.mp4"  type="video/mp4"  media="(min-width: 769px)" />
+        <source src="/videos/dylm-720.mp4"  type="video/mp4"  media="(max-width: 768px)" />
+      </video>
+      <picture class="featured-poster reduce-only">
+        <img src="/videos/dylm-poster.webp" alt={`${featured.title} — still`} loading="eager" />
+      </picture>
+    </FadeIn>
+    <FadeIn delay={120} class="fv-meta">
+      <span class="eyebrow">Featured</span>
+      <h2 class="fv-title">{featured.title}</h2>
+      <p class="caption fv-cap">
+        <span class="caption-title">{featured.title}</span>, {featured.year}, single-channel video, {featured.duration}
+      </p>
+      <div class="body-prose">
+        <p>{featured.description}</p>
+        <p>
+          The clip above is a silent excerpt. To view the full work, write to <a class="link-underline" href={`mailto:${site.email}?subject=${encodeURIComponent("Request — Do You Love Me? full screening")}`}>{site.email}</a>.
+        </p>
+      </div>
+    </FadeIn>
+  </section>
+
+  <section class="container-wide video-index">
+    <FadeIn class="vi-head"><span class="eyebrow">Index</span></FadeIn>
+    <FadeIn delay={120} class="vi-list">
+      <ul>
+        {others.map((v) => (
+          <li class="vi-row">
+            <span class="vi-year">{v.year}</span>
+            <span class="vi-title"><em>{v.title}</em></span>
+            <span class="vi-duration">{v.duration}</span>
+            <span class="vi-desc">{v.description}</span>
+          </li>
+        ))}
+      </ul>
+    </FadeIn>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .page-header {
+    padding-top: clamp(140px, 16vw, 200px);
+  }
+  .page-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto auto;
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: 24px;
+    align-items: end;
+  }
+  .ph-eyebrow { grid-column: 1; grid-row: 1; }
+  .ph-title-wrap { grid-column: 1; grid-row: 2; }
+  .ph-title { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.9; }
+  .ph-lede { grid-column: 2; grid-row: 2; padding-bottom: 12px; }
+  @media (max-width: 768px) {
+    .page-header-grid { grid-template-columns: 1fr; }
+    .ph-eyebrow, .ph-title-wrap, .ph-lede { grid-column: 1; }
+    .ph-lede { grid-row: 3; padding-bottom: 0; }
+  }
+
+  .featured-video {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+  .fv-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #1A1A1A;
+  }
+  .featured-video-el {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .featured-poster { display: none; }
+  .featured-poster img { width: 100%; height: 100%; object-fit: cover; }
+  .fv-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    padding-top: 8px;
+  }
+  .fv-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1;
+  }
+  .fv-cap { color: var(--color-muted); }
+  @media (max-width: 900px) {
+    .featured-video { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reduce-hidden { display: none; }
+    .reduce-only,
+    .featured-poster { display: block; }
+  }
+
+  .video-index {
+    padding-block: clamp(80px, 10vw, 200px);
+  }
+  .video-index .vi-head { display: block; margin-bottom: 32px; }
+  .vi-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .vi-row {
+    display: grid;
+    grid-template-columns: 80px 1.3fr 100px 2fr;
+    align-items: baseline;
+    gap: 16px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--color-hairline);
+    font-size: 14px;
+  }
+  .vi-year { font-variant-numeric: tabular-nums; color: var(--color-muted); }
+  .vi-title em { font-style: italic; font-size: 18px; }
+  .vi-duration { font-variant-numeric: tabular-nums; color: var(--color-muted); }
+  .vi-desc { color: var(--color-muted); max-width: 60ch; }
+  @media (max-width: 800px) {
+    .vi-row {
+      grid-template-columns: 56px 1fr;
+      grid-template-rows: auto auto auto;
+      row-gap: 8px;
+    }
+    .vi-duration { grid-column: 2; grid-row: 2; text-align: left; }
+    .vi-desc { grid-column: 2; grid-row: 3; }
+    .vi-title { grid-column: 2; grid-row: 1; }
+    .vi-year { grid-row: 1 / span 3; }
+  }
+</style>
+
+<script>
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) {
+    document.querySelectorAll<HTMLVideoElement>(".featured-video-el").forEach((v) => v.remove());
+  }
+</script>

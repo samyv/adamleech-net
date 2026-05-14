@@ -1,0 +1,44 @@
+---
+interface Props {
+  delay?: number;
+  as?: string;
+  class?: string;
+}
+
+const { delay = 0, as: Tag = "div", class: className = "" } = Astro.props;
+---
+
+<Tag class={`reveal ${className}`} data-fade-delay={delay}>
+  <slot />
+</Tag>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>(".reveal");
+  const reveal = (el: HTMLElement) => {
+    if (el.classList.contains("in")) return;
+    const delay = Number(el.dataset.fadeDelay ?? 0);
+    window.setTimeout(() => el.classList.add("in"), delay);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        reveal(entry.target as HTMLElement);
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.05, rootMargin: "0px 0px -5% 0px" }
+  );
+  els.forEach((el) => observer.observe(el));
+
+  // Fallback: in environments that bypass viewport-based scroll (full-page
+  // screenshots, no-JS pre-render rehydration), make sure no element is
+  // permanently hidden.
+  window.setTimeout(() => {
+    document.querySelectorAll<HTMLElement>(".reveal:not(.in)").forEach((el) => {
+      reveal(el);
+      observer.unobserve(el);
+    });
+  }, 1200);
+</script>

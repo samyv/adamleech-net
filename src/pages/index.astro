@@ -1,0 +1,276 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroRotator from "../components/HeroRotator.astro";
+import FadeIn from "../components/FadeIn.astro";
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import { works } from "../data/works";
+import { exhibitions } from "../data/exhibitions";
+
+const heroSlides = [
+  { image: works[0].image, alt: works[0].title, caption: "Adam Leech", subcaption: "Selected works · S.M.A.K. residency, 2021" },
+  { image: works[1].image, alt: works[1].title, caption: "Adam Leech", subcaption: "Selected works · S.M.A.K. residency, 2021" },
+  { image: works[3].image, alt: works[3].title, caption: "Adam Leech", subcaption: "Selected works · S.M.A.K. residency, 2021" },
+  { image: works[4].image, alt: works[4].title, caption: "Adam Leech", subcaption: "Selected works · S.M.A.K. residency, 2021" },
+];
+
+const selectedWorks = [works[1], works[0], works[4], works[3]];
+const upcoming = exhibitions.slice(0, 3);
+
+const footerLinks = [
+  { label: "Linktree", href: site.linktree, external: true },
+  { label: "Emergent", href: site.emergent, external: true },
+];
+---
+
+<BaseLayout
+  title={site.artistName}
+  artistName={site.artistName}
+  description={site.description}
+  navLinks={site.navLinks}
+  email={site.email}
+  phone={site.phone}
+  instagram={site.instagram}
+  footerLinks={footerLinks}
+>
+  <HeroRotator slides={heroSlides} />
+
+  <section class="section-y home-statement">
+    <div class="container-wide statement-grid">
+      <FadeIn class="statement-eyebrow">
+        <span class="eyebrow">Studio note</span>
+      </FadeIn>
+      <FadeIn delay={120}>
+        <p class="lede">
+          A practice between painting, video, and installation — concerned with consciousness, perception, and the hard problem of being someone.
+        </p>
+      </FadeIn>
+      <FadeIn delay={240} class="statement-meta">
+        <p class="body-prose">
+          Adam Leech is a Belgian-based artist of American origin. Selected works, video, and the long-running YouMe project of private exhibitions are gathered here.
+        </p>
+        <a href="/cv" class="link-underline statement-link">Read full biography</a>
+      </FadeIn>
+    </div>
+  </section>
+
+  <section class="section-y-sm selected-works">
+    <div class="container-wide">
+      <div class="works-header">
+        <FadeIn class="works-eyebrow"><span class="eyebrow">Selected paintings</span></FadeIn>
+        <FadeIn delay={80} class="works-title-wrap"><h2 class="works-title">Recent work</h2></FadeIn>
+        <FadeIn delay={160} class="works-cta">
+          <a href="/paintings" class="link-underline">All paintings →</a>
+        </FadeIn>
+      </div>
+
+      <div class="works-grid">
+        {selectedWorks.map((w, i) => (
+          <FadeIn delay={i * 80} class={`works-cell cell-${i + 1}`}>
+            <a href={`/paintings/${w.slug}`} class="work-card-link">
+              <div class={`work-frame frame-${w.aspect}`}>
+                <Image src={w.image} alt={w.title} widths={[640, 960, 1440]} sizes="(min-width: 768px) 50vw, 92vw" loading="lazy" />
+              </div>
+              <p class="caption work-cap">
+                <span class="caption-title">{w.title}</span>, {w.year}, {w.medium}
+              </p>
+            </a>
+          </FadeIn>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y youme">
+    <div class="container-wide youme-grid">
+      <FadeIn class="youme-image-wrap">
+        <Image src={works[2].image} alt="YouMe — interior view" widths={[640, 960, 1440]} sizes="(min-width: 768px) 50vw, 100vw" loading="lazy" />
+      </FadeIn>
+      <FadeIn delay={140} class="youme-text">
+        <span class="eyebrow">The YouMe project</span>
+        <h2 class="youme-title">A private exhibition,<br />staged for a single room.</h2>
+        <div class="body-prose">
+          <p>
+            YouMe is a series of nineteen private exhibitions staged inside homes between 2012 and 2021 — for individual families, small groups, and corporations.
+          </p>
+          <p>
+            Each iteration responds to the room it is held in. The encounter is specific: a host, a chosen audience of a few, and a body of work assembled for that interior.
+          </p>
+        </div>
+        <a href="/contact" class="link-underline youme-cta">Enquire about a YouMe exhibition →</a>
+      </FadeIn>
+    </div>
+  </section>
+
+  <section class="section-y-sm currently hairline-top">
+    <div class="container-wide currently-grid">
+      <FadeIn class="currently-head"><span class="eyebrow">Currently</span></FadeIn>
+      <FadeIn delay={120} class="currently-h-wrap"><h3 class="currently-title">Recent and upcoming</h3></FadeIn>
+      <FadeIn delay={200} class="currently-list">
+        <ul>
+          {upcoming.map((ex) => (
+            <li class="currently-row">
+              <span class="currently-year">{ex.year}</span>
+              <span class="currently-title-cell"><em>{ex.title}</em></span>
+              <span class="currently-venue">{ex.venue}, {ex.city}</span>
+            </li>
+          ))}
+        </ul>
+        <a href="/exhibitions" class="link-underline currently-cta">All exhibitions →</a>
+      </FadeIn>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .home-statement .statement-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  .statement-eyebrow {
+    padding-top: 12px;
+  }
+  .statement-meta {
+    grid-column: 2 / 3;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  @media (max-width: 768px) {
+    .home-statement .statement-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .statement-meta {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+    }
+  }
+
+  .works-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: end;
+    gap: 8px 24px;
+    margin-bottom: clamp(48px, 6vw, 96px);
+  }
+  .works-eyebrow { grid-column: 1; grid-row: 1; }
+  .works-title-wrap { grid-column: 1; grid-row: 2; }
+  .works-cta { grid-column: 2; grid-row: 2; align-self: end; }
+  .works-title {
+    font-size: clamp(2.25rem, 4vw, 4rem);
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(32px, 4vw, 80px) clamp(16px, 2vw, 32px);
+  }
+  .works-cell { display: block; }
+  .cell-1 { grid-column: 1 / span 7; }
+  .cell-2 { grid-column: 9 / span 4; margin-top: clamp(40px, 8vw, 160px); }
+  .cell-3 { grid-column: 2 / span 4; }
+  .cell-4 { grid-column: 7 / span 6; margin-top: clamp(24px, 5vw, 80px); }
+
+  @media (max-width: 768px) {
+    .cell-1, .cell-2, .cell-3, .cell-4 {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+  }
+
+  .work-card-link { display: block; color: inherit; }
+  .work-frame { overflow: hidden; }
+  .work-frame :global(img) {
+    width: 100%;
+    height: auto;
+    transition: transform 1.2s var(--ease-out);
+  }
+  .work-card-link:hover .work-frame :global(img) {
+    transform: scale(1.02);
+  }
+  .work-cap { margin-top: 16px; }
+
+  .youme-grid {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+  .youme-image-wrap :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .youme-text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .youme-title {
+    font-size: clamp(2rem, 4.5vw, 4.5rem);
+    line-height: 1;
+  }
+  @media (max-width: 768px) {
+    .youme-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  .currently-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto auto;
+    gap: 16px clamp(24px, 4vw, 64px);
+    align-items: start;
+    padding-top: clamp(48px, 6vw, 96px);
+  }
+  .currently-head { grid-column: 1; grid-row: 1; }
+  .currently-h-wrap { grid-column: 1; grid-row: 2; }
+  .currently-list { grid-column: 2; grid-row: 1 / span 2; }
+  .currently-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .currently-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .currently-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-hairline);
+    align-items: baseline;
+    font-size: 14px;
+  }
+  .currently-year {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+  .currently-title-cell em { font-style: italic; }
+  .currently-venue { color: var(--color-muted); text-align: right; }
+  .currently-cta {
+    display: inline-block;
+    margin-top: 32px;
+    font-size: 14px;
+  }
+  @media (max-width: 720px) {
+    .currently-grid { grid-template-columns: 1fr; }
+    .currently-list { grid-column: 1; grid-row: 3; }
+    .currently-row {
+      grid-template-columns: 56px 1fr;
+      grid-template-rows: auto auto;
+    }
+    .currently-venue { grid-column: 2; text-align: left; }
+  }
+</style>

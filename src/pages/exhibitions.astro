@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/FadeIn.astro";
+import { site } from "../data/site";
+import { exhibitions } from "../data/exhibitions";
+
+// Group by year, descending
+const byYear = new Map<string, typeof exhibitions>();
+for (const ex of exhibitions) {
+  const list = byYear.get(ex.year) ?? [];
+  list.push(ex);
+  byYear.set(ex.year, list);
+}
+const years = Array.from(byYear.keys()).sort((a, b) => Number(b) - Number(a));
+
+const typeLabel: Record<string, string> = {
+  solo: "Solo",
+  group: "Group",
+  festival: "Festival",
+  fair: "Fair",
+};
+
+const footerLinks = [
+  { label: "Linktree", href: site.linktree, external: true },
+  { label: "Emergent", href: site.emergent, external: true },
+];
+---
+
+<BaseLayout
+  title="Exhibitions"
+  artistName={site.artistName}
+  description="Exhibition history of Adam Leech — S.M.A.K., Moderna Museet, Manifesta, Swiss Institute and more."
+  navLinks={site.navLinks}
+  email={site.email}
+  phone={site.phone}
+  instagram={site.instagram}
+  footerLinks={footerLinks}
+>
+  <header class="page-header section-y-sm">
+    <div class="container-wide page-header-grid">
+      <FadeIn class="ph-eyebrow"><span class="eyebrow">Exhibition history</span></FadeIn>
+      <FadeIn delay={120} class="ph-title-wrap"><h1 class="ph-title">Exhibitions</h1></FadeIn>
+      <FadeIn delay={220} class="ph-lede">
+        <p class="lede">
+          Solo, group, festival, and fair presentations from 2007 onward — institutional shows alongside the nineteen YouMe iterations between 2012 and 2021.
+        </p>
+      </FadeIn>
+    </div>
+  </header>
+
+  <section class="container-wide exhibitions-section">
+    {years.map((year, yi) => (
+      <FadeIn delay={yi * 60} class="ex-year-block hairline-top">
+        <div class="ex-year-grid">
+          <h2 class="ex-year">{year}</h2>
+          <ul class="ex-list">
+            {byYear.get(year)!.map((ex) => (
+              <li class="ex-row">
+                <span class="ex-type">{typeLabel[ex.type]}</span>
+                <span class="ex-title"><em>{ex.title}</em></span>
+                <span class="ex-venue">{ex.venue}</span>
+                <span class="ex-city">{ex.city}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </FadeIn>
+    ))}
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .page-header {
+    padding-top: clamp(140px, 16vw, 200px);
+  }
+  .page-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto auto;
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: 24px;
+    align-items: end;
+  }
+  .ph-eyebrow { grid-column: 1; grid-row: 1; }
+  .ph-title-wrap { grid-column: 1; grid-row: 2; }
+  .ph-title { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.9; }
+  .ph-lede { grid-column: 2; grid-row: 2; padding-bottom: 12px; }
+  @media (max-width: 768px) {
+    .page-header-grid { grid-template-columns: 1fr; }
+    .ph-eyebrow, .ph-title-wrap, .ph-lede { grid-column: 1; }
+    .ph-lede { grid-row: 3; padding-bottom: 0; }
+  }
+
+  .exhibitions-section {
+    padding-block: clamp(48px, 6vw, 120px);
+  }
+  .ex-year-block {
+    padding-block: clamp(40px, 5vw, 88px);
+  }
+  .ex-year-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: clamp(24px, 4vw, 80px);
+    align-items: start;
+  }
+  .ex-year {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-fg);
+    line-height: 0.9;
+  }
+  .ex-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ex-row {
+    display: grid;
+    grid-template-columns: 96px 1.4fr 1.4fr 0.8fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-hairline);
+    align-items: baseline;
+    font-size: 14px;
+  }
+  .ex-row:last-child { border-bottom: none; }
+  .ex-type {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .ex-title em { font-style: italic; font-size: 16px; }
+  .ex-venue { color: var(--color-fg); }
+  .ex-city { color: var(--color-muted); text-align: right; }
+  @media (max-width: 900px) {
+    .ex-year-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .ex-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding: 20px 0;
+    }
+    .ex-city { text-align: left; }
+  }
+</style>

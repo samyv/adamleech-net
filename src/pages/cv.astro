@@ -1,0 +1,207 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/FadeIn.astro";
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import { works } from "../data/works";
+
+const portrait = works[2];
+
+const education = [
+  { year: "2000", body: "MFA, School of the Art Institute of Chicago (SAIC)" },
+  { year: "1998", body: "Post-Baccalaureate Certificate, School of the Art Institute of Chicago (SAIC)" },
+  { year: "1996", body: "BFA with Honors and Distinction, University of Iowa" },
+];
+
+const residencies = [
+  { year: "2020–2021", body: "S.M.A.K., Stedelijk Museum voor Actuele Kunst, Ghent" },
+  { year: "2005–2007", body: "HISK, Hoger Instituut voor Schone Kunsten, Antwerp" },
+  { year: "2000–2002", body: "Rijksakademie van Beeldende Kunsten, Amsterdam" },
+  { year: "2000",      body: "Anderson Ranch Arts Center, Aspen, Colorado" },
+];
+
+const awards = [
+  { year: "2009", body: "German Film Critics Association Award, KunstFilmBiennale, Cologne" },
+  { year: "—",    body: "Paula Patton Graham Scholarship for the Arts" },
+  { year: "—",    body: "SAIC Grant / Anderson Ranch Scholarship" },
+];
+
+const publications = [
+  { year: "2021", body: "De Morgen, 26 July 2021 — S.M.A.K. residency coverage" },
+  { year: "2009", body: "FlashArt no. 269, November–December 2009" },
+  { year: "2009", body: "<H>ART magazine, multiple issues, 2008–2009" },
+  { year: "—",    body: "Art Lies — Contemporary Art Quarterly, issue 44" },
+];
+
+const footerLinks = [
+  { label: "Linktree", href: site.linktree, external: true },
+  { label: "Emergent", href: site.emergent, external: true },
+];
+---
+
+<BaseLayout
+  title="CV"
+  artistName={site.artistName}
+  description="Biography, education, residencies, awards and publications — Adam Leech."
+  navLinks={site.navLinks}
+  email={site.email}
+  phone={site.phone}
+  instagram={site.instagram}
+  footerLinks={footerLinks}
+>
+  <header class="page-header section-y-sm">
+    <div class="container-wide page-header-grid">
+      <FadeIn class="ph-eyebrow"><span class="eyebrow">Biography &amp; CV</span></FadeIn>
+      <FadeIn delay={120} class="ph-title-wrap"><h1 class="ph-title">Adam Leech</h1></FadeIn>
+      <FadeIn delay={220} class="ph-lede">
+        <p class="lede">
+          Born in the United States. Lives and works in Belgium. Conceptual artist working in painting, video, and installation.
+        </p>
+      </FadeIn>
+    </div>
+  </header>
+
+  <section class="container-wide bio-section">
+    <div class="bio-grid">
+      <FadeIn class="bio-image-wrap">
+        <Image src={portrait.image} alt="Adam Leech — studio interior" widths={[480, 720, 960]} sizes="(min-width: 900px) 30vw, 90vw" loading="lazy" />
+      </FadeIn>
+      <FadeIn delay={120} class="bio-prose">
+        <div class="body-prose">
+          <p>
+            Adam Leech is a conceptual artist working between painting, video, and installation. His work concerns consciousness, perception, language, and the hard problem of subjective experience — the philosophical question of why physical processes give rise to felt experience at all.
+          </p>
+          <p>
+            Recurring themes include the architecture of an utterance, the relation between the seen and the said, and the felt asymmetry of being a self among other selves. The work moves between sustained, slow painting and brief, scripted videos.
+          </p>
+          <p>
+            Leech is the author of the YouMe project, a series of nineteen private exhibitions staged inside homes between 2012 and 2021. He has held a solo residency and exhibition at S.M.A.K., Ghent, and has shown internationally at Manifesta, Moderna Museet Malmö, the Swiss Institute New York, Museum Dhondt-Dhaenens, and elsewhere. His video work has screened at the International Film Festival Rotterdam and the KunstFilmBiennale Cologne, where he received the German Film Critics Association Award in 2009.
+          </p>
+        </div>
+      </FadeIn>
+    </div>
+  </section>
+
+  <section class="container-wide cv-section">
+    <FadeIn class="cv-block">
+      <div class="cv-block-grid">
+        <h2 class="cv-h">Education</h2>
+        <ul class="cv-list">
+          {education.map((row) => (
+            <li class="cv-row">
+              <span class="cv-year">{row.year}</span>
+              <span class="cv-body">{row.body}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </FadeIn>
+
+    <FadeIn delay={60} class="cv-block">
+      <div class="cv-block-grid">
+        <h2 class="cv-h">Residencies</h2>
+        <ul class="cv-list">
+          {residencies.map((row) => (
+            <li class="cv-row">
+              <span class="cv-year">{row.year}</span>
+              <span class="cv-body">{row.body}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </FadeIn>
+
+    <FadeIn delay={120} class="cv-block">
+      <div class="cv-block-grid">
+        <h2 class="cv-h">Awards</h2>
+        <ul class="cv-list">
+          {awards.map((row) => (
+            <li class="cv-row">
+              <span class="cv-year">{row.year}</span>
+              <span class="cv-body">{row.body}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </FadeIn>
+
+    <FadeIn delay={180} class="cv-block">
+      <div class="cv-block-grid">
+        <h2 class="cv-h">Selected publications</h2>
+        <ul class="cv-list">
+          {publications.map((row) => (
+            <li class="cv-row">
+              <span class="cv-year">{row.year}</span>
+              <span class="cv-body" set:html={row.body} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </FadeIn>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .page-header {
+    padding-top: clamp(140px, 16vw, 200px);
+  }
+  .page-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto auto;
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: 24px;
+    align-items: end;
+  }
+  .ph-eyebrow { grid-column: 1; grid-row: 1; }
+  .ph-title-wrap { grid-column: 1; grid-row: 2; }
+  .ph-title { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.9; }
+  .ph-lede { grid-column: 2; grid-row: 2; padding-bottom: 12px; }
+  @media (max-width: 768px) {
+    .page-header-grid { grid-template-columns: 1fr; }
+    .ph-eyebrow, .ph-title-wrap, .ph-lede { grid-column: 1; }
+    .ph-lede { grid-row: 3; padding-bottom: 0; }
+  }
+
+  .bio-section { padding-block: clamp(48px, 6vw, 120px); }
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 4fr 7fr;
+    gap: clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .bio-image-wrap { max-width: 480px; }
+  .bio-image-wrap :global(img) { width: 100%; height: auto; }
+  @media (max-width: 900px) {
+    .bio-grid { grid-template-columns: 1fr; }
+  }
+
+  .cv-section { padding-bottom: clamp(64px, 8vw, 160px); }
+  .cv-block { padding-block: clamp(40px, 4vw, 80px); border-top: 1px solid var(--color-hairline); }
+  .cv-block-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(24px, 4vw, 80px);
+    align-items: start;
+  }
+  .cv-h {
+    font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+    line-height: 1;
+  }
+  .cv-list { list-style: none; margin: 0; padding: 0; }
+  .cv-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    align-items: baseline;
+    font-size: 14px;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .cv-row:last-child { border-bottom: none; }
+  .cv-year { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) {
+    .cv-block-grid { grid-template-columns: 1fr; }
+    .cv-row { grid-template-columns: 90px 1fr; }
+  }
+</style>

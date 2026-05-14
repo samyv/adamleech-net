@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/FadeIn.astro";
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import { works } from "../data/works";
+
+const footerLinks = [
+  { label: "Linktree", href: site.linktree, external: true },
+  { label: "Emergent", href: site.emergent, external: true },
+];
+---
+
+<BaseLayout
+  title="Paintings"
+  artistName={site.artistName}
+  description="Selected paintings by Adam Leech — oil and mixed media on linen."
+  navLinks={site.navLinks}
+  email={site.email}
+  phone={site.phone}
+  instagram={site.instagram}
+  footerLinks={footerLinks}
+>
+  <header class="page-header section-y-sm">
+    <div class="container-wide page-header-grid">
+      <FadeIn class="ph-eyebrow"><span class="eyebrow">Index of works</span></FadeIn>
+      <FadeIn delay={120} class="ph-title-wrap"><h1 class="ph-title">Paintings</h1></FadeIn>
+      <FadeIn delay={220} class="ph-lede">
+        <p class="lede">
+          Oil and mixed media on linen. Five works selected from the body produced between 2019 and 2023.
+        </p>
+      </FadeIn>
+    </div>
+  </header>
+
+  <section class="container-wide paintings-grid-section">
+    <div class="paintings-grid">
+      {works.map((w, i) => (
+        <FadeIn delay={(i % 3) * 80} class={`p-cell p-cell-${(i % 6) + 1} p-${w.aspect}`}>
+          <a href={`/paintings/${w.slug}`} class="p-link">
+            <div class="p-frame">
+              <Image src={w.image} alt={w.title} widths={[640, 960, 1440]} sizes="(min-width: 1024px) 40vw, 92vw" loading="lazy" />
+            </div>
+            <p class="caption p-cap">
+              <span class="caption-title">{w.title}</span>, {w.year}, {w.medium}{w.dimensions ? `, ${w.dimensions}` : ""}
+            </p>
+          </a>
+        </FadeIn>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .page-header {
+    padding-top: clamp(140px, 16vw, 200px);
+  }
+  .page-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto auto;
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: 24px;
+    align-items: end;
+  }
+  .ph-eyebrow { grid-column: 1; grid-row: 1; }
+  .ph-title-wrap { grid-column: 1; grid-row: 2; }
+  .ph-title {
+    font-size: clamp(3rem, 8vw, 8rem);
+    line-height: 0.9;
+  }
+  .ph-lede { grid-column: 2; grid-row: 2; padding-bottom: 12px; }
+  @media (max-width: 768px) {
+    .page-header-grid {
+      grid-template-columns: 1fr;
+    }
+    .ph-eyebrow, .ph-title-wrap, .ph-lede { grid-column: 1; }
+    .ph-eyebrow { grid-row: 1; }
+    .ph-title-wrap { grid-row: 2; }
+    .ph-lede { grid-row: 3; padding-bottom: 0; }
+  }
+
+  .paintings-grid-section {
+    padding-block: clamp(48px, 8vw, 160px);
+  }
+  .paintings-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(64px, 8vw, 160px) clamp(16px, 2.5vw, 40px);
+    align-items: start;
+  }
+  .p-cell { display: block; }
+
+  /* asymmetric spans, looped */
+  .p-cell-1 { grid-column: 1 / span 7; }
+  .p-cell-2 { grid-column: 9 / span 4; margin-top: clamp(40px, 8vw, 160px); }
+  .p-cell-3 { grid-column: 2 / span 5; }
+  .p-cell-4 { grid-column: 8 / span 5; margin-top: clamp(24px, 5vw, 80px); }
+  .p-cell-5 { grid-column: 3 / span 8; }
+  .p-cell-6 { grid-column: 1 / span 4; margin-top: clamp(40px, 8vw, 160px); }
+
+  /* portrait works get narrower max width to avoid towering pages */
+  .p-cell.p-portrait .p-frame { max-width: 520px; }
+  .p-cell.p-portrait.p-cell-2 { grid-column: 9 / span 3; }
+
+  @media (max-width: 900px) {
+    .p-cell-1, .p-cell-2, .p-cell-3, .p-cell-4, .p-cell-5, .p-cell-6 {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+    .p-cell.p-portrait .p-frame { max-width: none; }
+  }
+
+  .p-link { display: block; color: inherit; }
+  .p-frame { overflow: hidden; }
+  .p-frame :global(img) {
+    width: 100%;
+    height: auto;
+    transition: transform 1.2s var(--ease-out);
+  }
+  .p-link:hover .p-frame :global(img) {
+    transform: scale(1.02);
+  }
+  .p-cap { margin-top: 16px; }
+</style>

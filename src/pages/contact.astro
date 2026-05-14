@@ -1,0 +1,170 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/FadeIn.astro";
+import { site } from "../data/site";
+
+const footerLinks = [
+  { label: "Linktree", href: site.linktree, external: true },
+  { label: "Emergent", href: site.emergent, external: true },
+];
+
+const contactRows = [
+  { label: "Studio", value: "Belgium", href: null },
+  { label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s+/g, "")}` },
+  { label: "Instagram", value: `@${site.instagram}`, href: `https://instagram.com/${site.instagram}`, external: true },
+  { label: "Linktree", value: "linktr.ee/adamleechartist", href: site.linktree, external: true },
+  { label: "Emergent", value: "emergent.be / Adam Leech", href: site.emergent, external: true },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  artistName={site.artistName}
+  description="Contact Adam Leech for studio enquiries, acquisitions, and YouMe project bookings."
+  navLinks={site.navLinks}
+  email={site.email}
+  phone={site.phone}
+  instagram={site.instagram}
+  footerLinks={footerLinks}
+>
+  <header class="page-header section-y-sm">
+    <div class="container-wide page-header-grid">
+      <FadeIn class="ph-eyebrow"><span class="eyebrow">Studio enquiries</span></FadeIn>
+      <FadeIn delay={120} class="ph-title-wrap"><h1 class="ph-title">Contact</h1></FadeIn>
+      <FadeIn delay={220} class="ph-lede">
+        <p class="lede">
+          For acquisitions, exhibition proposals, or to enquire about hosting a YouMe iteration, write directly. All correspondence is answered by the artist.
+        </p>
+      </FadeIn>
+    </div>
+  </header>
+
+  <section class="container-wide contact-section">
+    <div class="contact-grid">
+      <FadeIn class="contact-cta-col">
+        <a class="contact-cta" href={`mailto:${site.email}?subject=${encodeURIComponent("Studio enquiry")}`}>
+          <span class="contact-cta-eyebrow eyebrow">Write</span>
+          <span class="contact-cta-email">{site.email}</span>
+          <span class="contact-cta-arrow">→</span>
+        </a>
+      </FadeIn>
+
+      <FadeIn delay={140} class="contact-list-col">
+        <ul class="contact-list">
+          {contactRows.map((row) => (
+            <li class="contact-row">
+              <span class="contact-label">{row.label}</span>
+              {row.href ? (
+                <a class="contact-value link-underline" href={row.href} {...(row.external ? { rel: "noopener", target: "_blank" } : {})}>{row.value}</a>
+              ) : (
+                <span class="contact-value">{row.value}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </FadeIn>
+    </div>
+
+    <FadeIn delay={240} class="contact-note hairline-top">
+      <p class="body-prose">
+        Studio visits are by appointment. Press, curator, and acquisition enquiries are answered within five working days. For YouMe project bookings, please describe the room, the audience, and the proposed dates in your first message.
+      </p>
+    </FadeIn>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .page-header {
+    padding-top: clamp(140px, 16vw, 200px);
+  }
+  .page-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto auto;
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: 24px;
+    align-items: end;
+  }
+  .ph-eyebrow { grid-column: 1; grid-row: 1; }
+  .ph-title-wrap { grid-column: 1; grid-row: 2; }
+  .ph-title { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.9; }
+  .ph-lede { grid-column: 2; grid-row: 2; padding-bottom: 12px; }
+  @media (max-width: 768px) {
+    .page-header-grid { grid-template-columns: 1fr; }
+    .ph-eyebrow, .ph-title-wrap, .ph-lede { grid-column: 1; }
+    .ph-lede { grid-row: 3; padding-bottom: 0; }
+  }
+
+  .contact-section {
+    padding-block: clamp(48px, 6vw, 120px);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(40px, 5vw, 96px);
+    align-items: start;
+  }
+  .contact-cta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 24px;
+    row-gap: 8px;
+    padding: 40px clamp(24px, 3vw, 48px);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-fg);
+    transition: background 0.5s var(--ease-out), border-color 0.5s var(--ease-out);
+  }
+  .contact-cta:hover {
+    background: rgba(26,26,26,0.04);
+    border-color: rgba(26,26,26,0.2);
+  }
+  .contact-cta-eyebrow { grid-column: 1; grid-row: 1; }
+  .contact-cta-email {
+    grid-column: 1; grid-row: 2;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    word-break: break-word;
+  }
+  .contact-cta-arrow {
+    grid-column: 2; grid-row: 1 / span 2;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    align-self: end;
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .contact-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-hairline);
+    align-items: baseline;
+    font-size: 14px;
+  }
+  .contact-row:first-child { padding-top: 0; }
+  .contact-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .contact-note {
+    margin-top: clamp(64px, 6vw, 120px);
+    padding-top: clamp(32px, 4vw, 64px);
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-row { grid-template-columns: 90px 1fr; }
+  }
+</style>

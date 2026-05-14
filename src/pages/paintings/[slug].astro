@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FadeIn from "../../components/FadeIn.astro";
+import { Image } from "astro:assets";
+import { site } from "../../data/site";
+import { works } from "../../data/works";
+
+export async function getStaticPaths() {
+  return works.map((w) => ({ params: { slug: w.slug } }));
+}
+
+const { slug } = Astro.params;
+const work = works.find((w) => w.slug === slug)!;
+const idx = works.findIndex((w) => w.slug === slug);
+const prev = works[(idx - 1 + works.length) % works.length];
+const next = works[(idx + 1) % works.length];
+const others = works.filter((w) => w.slug !== slug);
+
+const footerLinks = [
+  { label: "Linktree", href: site.linktree, external: true },
+  { label: "Emergent", href: site.emergent, external: true },
+];
+---
+
+<BaseLayout
+  title={work.title}
+  artistName={site.artistName}
+  description={`${work.title}, ${work.year}, ${work.medium}${work.dimensions ? `, ${work.dimensions}` : ""} — Adam Leech.`}
+  navLinks={site.navLinks}
+  email={site.email}
+  phone={site.phone}
+  instagram={site.instagram}
+  footerLinks={footerLinks}
+>
+  <article class="work-detail">
+    <div class="container-wide detail-grid">
+      <FadeIn class="detail-image-wrap">
+        <Image src={work.image} alt={work.title} widths={[640, 960, 1440, 2000]} sizes="(min-width: 1024px) 60vw, 100vw" loading="eager" fetchpriority="high" />
+      </FadeIn>
+
+      <FadeIn delay={140} class="detail-meta">
+        <span class="eyebrow">Painting</span>
+        <h1 class="detail-title">{work.title}</h1>
+        <p class="caption detail-cap">
+          <span class="caption-title">{work.title}</span>, {work.year}, {work.medium}{work.dimensions ? `, ${work.dimensions}` : ""}
+        </p>
+        {work.description && (
+          <div class="body-prose detail-prose">
+            <p>{work.description}</p>
+          </div>
+        )}
+        <a class="link-underline detail-inquire" href={`mailto:${site.email}?subject=${encodeURIComponent(`Enquiry — ${work.title} (${work.year})`)}`}>
+          Inquire about this work →
+        </a>
+      </FadeIn>
+    </div>
+
+    <nav class="detail-nav container-wide hairline-top">
+      <a class="detail-prev link-underline" href={`/paintings/${prev.slug}`}>← {prev.title}</a>
+      <a class="detail-index link-underline" href="/paintings">All paintings</a>
+      <a class="detail-next link-underline" href={`/paintings/${next.slug}`}>{next.title} →</a>
+    </nav>
+
+    <section class="container-wide other-works">
+      <FadeIn><span class="eyebrow">Other works</span></FadeIn>
+      <div class="other-grid">
+        {others.map((w, i) => (
+          <FadeIn delay={i * 60} class="other-cell">
+            <a href={`/paintings/${w.slug}`} class="other-link">
+              <div class="other-frame">
+                <Image src={w.image} alt={w.title} widths={[320, 480, 720]} sizes="(min-width: 768px) 22vw, 45vw" loading="lazy" />
+              </div>
+              <p class="caption other-cap">
+                <span class="caption-title">{w.title}</span>, {w.year}
+              </p>
+            </a>
+          </FadeIn>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .work-detail { padding-top: clamp(140px, 16vw, 200px); }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 7fr 4fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+    padding-bottom: clamp(96px, 12vw, 200px);
+  }
+  .detail-image-wrap :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .detail-meta {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .detail-title {
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    line-height: 1;
+  }
+  .detail-cap { margin-top: -4px; color: var(--color-muted); }
+  .detail-prose { margin-top: 8px; }
+  .detail-inquire { margin-top: 16px; font-size: 14px; }
+  @media (max-width: 900px) {
+    .detail-grid {
+      grid-template-columns: 1fr;
+    }
+    .detail-meta { position: static; }
+  }
+
+  .detail-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    padding-block: 32px;
+    font-size: 13px;
+  }
+  .detail-prev { justify-self: start; }
+  .detail-index { justify-self: center; }
+  .detail-next { justify-self: end; }
+  @media (max-width: 600px) {
+    .detail-nav {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .detail-prev, .detail-index, .detail-next { justify-self: start; }
+  }
+
+  .other-works {
+    padding-block: clamp(64px, 8vw, 160px);
+  }
+  .other-works .eyebrow { display: inline-block; margin-bottom: 32px; }
+  .other-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(20px, 2.5vw, 40px);
+  }
+  .other-frame { overflow: hidden; aspect-ratio: 1 / 1; }
+  .other-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease-out);
+  }
+  .other-link:hover .other-frame :global(img) {
+    transform: scale(1.03);
+  }
+  .other-cap { margin-top: 12px; }
+  @media (max-width: 700px) {
+    .other-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
